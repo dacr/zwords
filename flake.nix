@@ -35,6 +35,7 @@
           cp -r static-user-interfaces $out/user-interface
           tar xf webapi/target/universal/zwords-webapi.tgz --directory $out
           makeWrapper $out/bin/zwords-webapi $out/bin/nix-zwords \
+            --prefix JAVA_OPTS " " "-XX:+UseCompactObjectHeaders" \
             --set PATH ${pkgs.lib.makeBinPath [
               pkgs.gnused
               pkgs.gawk
